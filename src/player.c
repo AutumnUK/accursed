@@ -10,9 +10,13 @@
 
 uint8_t currentBullet;
 uint8_t reload;
+uint8_t speed;
+uint8_t n_speed;
 
 struct  Player          player;
 struct  PlayerBullet    bullets[NUM_BULLETS];
+// 0.7 = normalised movement
+// 1.0 = regular input
 
 void playerInit(void) {
     reload          =   0;
@@ -21,6 +25,8 @@ void playerInit(void) {
     player.id       =  20;
     player.shooting = FALSE;
     currentBullet   =   1;
+    speed = 100;
+    n_speed = 70;
 
     for (int i = 0; i < NUM_BULLETS; i++) {
         bullets[i].ready = TRUE;
@@ -35,12 +41,24 @@ void playerInit(void) {
 // Each frame checks for input then relocates the player.
 void playerMovement(void) {
     move_sprite( player.id , player.x , player.y );
-    if (joypad() & J_UP   ) { player.y -- ; if ( player.y < MIN_Y ) { player.y = MIN_Y; } }
-    if (joypad() & J_DOWN ) { player.y ++ ; if ( player.y > MAX_Y ) { player.y = MAX_Y; } }
-    if (joypad() & J_LEFT ) { player.x -- ; if ( player.x < MIN_X ) { player.x = MIN_X; } }
-    if (joypad() & J_RIGHT) { player.x ++ ; if ( player.x > MAX_X ) { player.x = MAX_X; } }
+    if (joypad() & J_UP   ) { player.y -= (speed / 100) ; if ( player.y < MIN_Y ) { player.y = MIN_Y; } }
+    if (joypad() & J_DOWN ) { player.y += (speed / 100); if ( player.y > MAX_Y ) { player.y = MAX_Y; } }
+
+
+
+    if (joypad() & J_LEFT ) { player.x -= (speed / 100) ; if ( player.x < MIN_X ) { player.x = MIN_X; } }
+    if (joypad() & J_RIGHT) { player.x += (speed / 100) ; if ( player.x > MAX_X ) { player.x = MAX_X; } }
+
+    if (joypad() & J_DOWN && joypad() & J_LEFT)  { player.y += (n_speed / 100); player.x -= (n_speed / 100);} 
+    if (joypad() & J_DOWN && joypad() & J_RIGHT) { player.y += (n_speed / 100); player.x += (n_speed / 100);} 
+    if (joypad() & J_UP   && joypad() & J_LEFT)  { player.y -= (n_speed / 100); player.x -= (n_speed / 100);} 
+    if (joypad() & J_UP   && joypad() & J_RIGHT) { player.y -= (n_speed / 100); player.x += (n_speed / 100);} 
+
+
     if (joypad() & J_A    ) { player.shooting = TRUE; } else { player.shooting = FALSE; } 
-    if (joypad() & J_LEFT   ) { set_sprite_tile(player.id,0);} else { set_sprite_tile(player.id,1);}
+
+
+    if (joypad() & J_LEFT ) { set_sprite_tile(player.id,0);} else { set_sprite_tile(player.id,1);}
 }
 
 void bulletUpdate(void) {

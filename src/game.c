@@ -98,6 +98,7 @@ uint8_t game(void) {
     level1_bkg_init();
     
     while(currentlevel = 1) {
+        vsync();
         generalUpdate();
         level1();
         level1_bkg_update();

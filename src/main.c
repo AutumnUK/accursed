@@ -17,7 +17,7 @@ void main(void) {
     SHOW_SPRITES;
     DISPLAY_ON;
 
-    vsync();
+    
 
     set_sprite_data ( 0 , 128 , sprites );
     set_bkg_tiles   ( 0 , 0, 20, 18 , titleScreen);
@@ -25,6 +25,7 @@ void main(void) {
     set_sprite_tile ( 0 , 1);
 
     while(1) {
+        vsync();
         current_input = joypad();
 
         if (last_input == JOY_NEUT && current_input == JOY_DOWN) { selection -= 1; }
