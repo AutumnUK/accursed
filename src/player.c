@@ -1,18 +1,17 @@
 #include <gb/gb.h>
-#include "../include/units.h"
+#include "units.h"
 
-#define RELOAD      20
+#define RELOAD      12
 #define MIN_X       8
 #define MAX_X       160
 #define MIN_Y       16
 #define MAX_Y       136
-#define NUM_BULLETS 3
+#define NUM_BULLETS 4
 
-        uint8_t         currentBullet,
-                        reload;
+uint8_t currentBullet;
+uint8_t reload;
 
 struct  Player          player;
-
 struct  PlayerBullet    bullets[NUM_BULLETS];
 
 void playerInit(void) {
