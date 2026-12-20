@@ -44,8 +44,6 @@ void playerMovement(void) {
     if (joypad() & J_UP   ) { player.y -= (speed / 100) ; if ( player.y < MIN_Y ) { player.y = MIN_Y; } }
     if (joypad() & J_DOWN ) { player.y += (speed / 100); if ( player.y > MAX_Y ) { player.y = MAX_Y; } }
 
-
-
     if (joypad() & J_LEFT ) { player.x -= (speed / 100) ; if ( player.x < MIN_X ) { player.x = MIN_X; } }
     if (joypad() & J_RIGHT) { player.x += (speed / 100) ; if ( player.x > MAX_X ) { player.x = MAX_X; } }
 
@@ -54,9 +52,7 @@ void playerMovement(void) {
     if (joypad() & J_UP   && joypad() & J_LEFT)  { player.y -= (n_speed / 100); player.x -= (n_speed / 100);} 
     if (joypad() & J_UP   && joypad() & J_RIGHT) { player.y -= (n_speed / 100); player.x += (n_speed / 100);} 
 
-
     if (joypad() & J_A    ) { player.shooting = TRUE; } else { player.shooting = FALSE; } 
-
 
     if (joypad() & J_LEFT ) { set_sprite_tile(player.id,0);} else { set_sprite_tile(player.id,1);}
 }
