@@ -1,6 +1,6 @@
 #include <gb/gb.h>
-#include "tilesets/level1_tiles.c"               
-#include "tilemaps/level1_map.c"
+#include "res/level1_tiles.h"               
+#include "res/level1_map.h"
 
 uint8_t timer,
         background_offset_1,

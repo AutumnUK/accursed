@@ -28,7 +28,7 @@
 /* Bank of tiles. */
 #define tilesBank 0
 /* Start of tile array. */
-extern const unsigned char level1_tiles[];
+extern unsigned char level1_tiles[];
 
 #endif
 

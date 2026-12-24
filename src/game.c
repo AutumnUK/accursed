@@ -1,8 +1,9 @@
 #include <gb/gb.h>
-#include "level1_background.c"
-#include "enemy.c"
-#include "player.c"
-#include "score.c"
+#include "level1_background.h"
+#include "enemy.h"
+#include "player.h"
+#include "units.h"
+#include "score.h"
 
 uint8_t seconds, 
         frame;
@@ -97,12 +98,12 @@ uint8_t game(void) {
     // Level 1
     level1_bkg_init();
     
-    while(currentlevel = 1) {
-        vsync();
-        generalUpdate();
-        level1();
-        level1_bkg_update();
-    }
+    // while(currentlevel = 1) {
+    //     vsync();
+    //     generalUpdate();
+    //     level1();
+    //     level1_bkg_update();
+    // }
 
     // Level 2
 
@@ -111,4 +112,5 @@ uint8_t game(void) {
     // Level 4
 
     // Level 5
+    return 1;
 }

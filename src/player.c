@@ -15,6 +15,7 @@ uint8_t n_speed;
 
 struct  Player          player;
 struct  PlayerBullet    bullets[NUM_BULLETS];
+
 // 0.7 = normalised movement
 // 1.0 = regular input
 
@@ -23,10 +24,10 @@ void playerInit(void) {
     player.x        =  50;
     player.y        =  50;
     player.id       =  20;
-    player.shooting = FALSE;
+    speed           = 100;
+    n_speed         =  70;
     currentBullet   =   1;
-    speed = 100;
-    n_speed = 70;
+    player.shooting = FALSE;  
 
     for (int i = 0; i < NUM_BULLETS; i++) {
         bullets[i].ready = TRUE;
@@ -58,9 +59,7 @@ void playerMovement(void) {
 }
 
 void bulletUpdate(void) {
-    // count down to next shot
     if (reload > 0) { reload --; }
-    // If player is shooting and timer == 0.
     if (player.shooting && reload == 0) {
         for (int i = 0; i < NUM_BULLETS; i++) {
             if (currentBullet == i + 1) {
@@ -73,14 +72,17 @@ void bulletUpdate(void) {
             }
         }
     }
-
-    // Hide the bullet.
     for (int i = 0; i < NUM_BULLETS; i++) {
-        if (bullets[i].x >= MAX_X) { bullets[i].x = 200; bullets[i].ready = TRUE; }
+        if (bullets[i].x >= MAX_X) { 
+            bullets[i].x = 200; bullets[i].ready = TRUE; 
+        }
 
         bullets[i].x += 5;
         move_sprite(bullets[i].id, bullets[i].x, bullets[i].y);
     }
 }
 
-void playerUpdate(void) { playerMovement(); bulletUpdate(); }
+void playerUpdate(void) { 
+    playerMovement(); 
+    bulletUpdate(); 
+}

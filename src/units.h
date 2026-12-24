@@ -38,6 +38,5 @@ struct PlayerBullet {
             tile;
 
     BOOLEAN ready;
-    
 };
 #endif
