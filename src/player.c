@@ -15,7 +15,7 @@ void playerInit(void) {
     player.y        = 0;
     player.id       = 20;
     player.shooting = FALSE;  
-
+    
     for (int i = 0; i < NUM_BULLETS; i++) {
         bullets[i].ready = TRUE;
         bullets[i].x     = 200;   

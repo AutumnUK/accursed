@@ -8,7 +8,7 @@ struct Hitbox {
     uint8_t x_max;
     uint8_t y_min;
     uint8_t y_max;
-}
+};
 
 struct Enemy {
     uint8_t x;
