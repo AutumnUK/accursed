@@ -6,6 +6,7 @@
 uint8_t game(void) {
     uint16_t    frame = 0;
     playerInit();
+    
     level1_bkg_init();
 
     while(1) {

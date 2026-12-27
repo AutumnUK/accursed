@@ -3,25 +3,23 @@
 
 #include <gb/gb.h>
 
-#define NODES 4
-
-struct Node {
-    uint8_t x,
-            y;
-};
+struct Hitbox {
+    uint8_t x_min;
+    uint8_t x_max;
+    uint8_t y_min;
+    uint8_t y_max;
+}
 
 struct Enemy {
-    uint8_t x,
-            startx,
-            y,
-            starty,
-            id,
-			currentNode,
-            health;
+    uint8_t x;
+    uint8_t startx;
+    uint8_t y;
+    uint8_t starty;
+    uint8_t id;
 
     BOOLEAN active;
 
-    struct 	Node node[NODES];
+    struct Hitbox hitbox;
 };
 
 struct Player {
@@ -29,6 +27,9 @@ struct Player {
             y,
             id;
     BOOLEAN shooting;
+
+    struct Hitbox hitbox;
+
 };
 
 struct PlayerBullet {
@@ -38,5 +39,9 @@ struct PlayerBullet {
             tile;
 
     BOOLEAN ready;
+
+    struct Hitbox hitbox;
+
 };
 #endif
+

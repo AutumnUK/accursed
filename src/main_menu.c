@@ -3,8 +3,7 @@
 #include "res/titleScreen.h"
 #include "res/titleSprites.h"
 #include "res/sprites.h"
-#include "score.h"
-#include "input.h"
+#include "definitions.h"
 
 void main_menu(void) {
     SHOW_BKG;
