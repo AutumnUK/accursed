@@ -17,5 +17,6 @@ uint8_t game(void) {
         vsync();
         scoreUpdate();
         level1_bkg_update();
+        playerInput(&player);
     }
 }

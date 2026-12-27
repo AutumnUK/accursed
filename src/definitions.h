@@ -28,7 +28,6 @@
 #define MAX_X               160
 #define MIN_Y               16
 #define MAX_Y               136
-#define NUM_BULLETS         4
 #define SPEED               100
 #define N_SPEED             70
 
