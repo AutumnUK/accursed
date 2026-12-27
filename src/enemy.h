@@ -1,5 +1,20 @@
 #ifndef ENEMY_H
 #define ENEMY_H
+#include "units.h"
+struct SmallEnemy {
+    uint8_t x;
+    uint8_t startx;
+    uint8_t y;
+    uint8_t starty;
+    uint8_t id;
+    uint8_t hp;
+
+    BOOLEAN active;
+
+    struct Hitbox hitbox;
+};
+
+
 void moveEnemy(struct Enemy * m);
 void activateEnemy(struct Enemy * m);
 void deactivateEnemy(struct Enemy * m);

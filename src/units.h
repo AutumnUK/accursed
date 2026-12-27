@@ -10,17 +10,4 @@ struct Hitbox {
     uint8_t y_max;
 };
 
-struct Enemy {
-    uint8_t x;
-    uint8_t startx;
-    uint8_t y;
-    uint8_t starty;
-    uint8_t id;
-    uint8_t hp;
-
-    BOOLEAN active;
-
-    struct Hitbox hitbox;
-};
 #endif
-

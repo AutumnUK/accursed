@@ -1,7 +1,7 @@
 #include <gb/gb.h>
 #include "units.h"
 #include "definitions.h"
-#include "player.h" // isn't this a circular inclusion I'm so confused.
+#include "player.h" // isn't this a circular inclusion I'm so confused. I need to include this for the player struct.
 
 uint8_t     current_input;
 
