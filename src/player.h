@@ -1,7 +1,7 @@
 #ifndef PLAYER_H
 #define PLAYER_H
-void playerInit(void);
-void playerMovement(void);
-void bulletUpdate(void);
-void playerUpdate(void);
+#include "units.h"
+void playerInit(struct Player * p);
+void playerMovement(struct Player * p);
+// void bulletUpdate(void);
 #endif

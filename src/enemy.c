@@ -22,5 +22,6 @@ void enemyInit(struct Enemy * m, uint8_t id, uint8_t x, uint8_t y, uint8_t sprit
     m -> y      		=	y;
     m -> starty 		=	y;
     m -> id     		=	id;
+    m -> hp             =   hp;
     set_sprite_tile(m -> id , sprite);
 }
