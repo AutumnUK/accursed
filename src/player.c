@@ -1,4 +1,5 @@
 #include <gb/gb.h>
+#include <gb/drawing.h>
 #include "player.h"
 #include "score.h"
 #include "units.h"
@@ -16,10 +17,10 @@ void playerInit(struct Player * p) {
     p -> currentBullet  = 1;
 
     // Hitbox relative position. 0x0 is top left.
-    p -> hitbox.y_min = 2;
-    p -> hitbox.y_max = 5;
-    p -> hitbox.x_min = 2;
-    p -> hitbox.x_max = 5;
+    p -> hitbox.y_min = p -> y + 2;
+    p -> hitbox.y_max = p -> y + 5;
+    p -> hitbox.x_min = p -> x + 2;
+    p -> hitbox.x_max = p -> x + 5;
 
     for (int i = 0; i < PLAYER_BULLETS; i++) {
         p -> playerBullets[i].ready = TRUE;
@@ -59,6 +60,11 @@ void playerInput(struct Player * p) {
 
     move_sprite( p -> id , p -> x , p -> y );
 
+    p -> hitbox.y_min = p -> y + 2;
+    p -> hitbox.y_max = p -> y + 5;
+    p -> hitbox.x_min = p -> x + 2;
+    p -> hitbox.x_max = p -> x + 5;
+
     // Shooting
     if (p -> reload > 0) { p -> reload --; }
     if (p -> shooting &&  p -> reload == 0) {
@@ -85,20 +91,22 @@ void playerInput(struct Player * p) {
 }
 
 void collisionCheck(struct Player * p, struct SmallEnemy * e) {
-    uint8_t Ax_min = p -> hitbox.x_min;
-    uint8_t Ax_max = p -> hitbox.x_max;
-    uint8_t Ay_min = p -> hitbox.y_min;
-    uint8_t Ay_max = p -> hitbox.y_max;
+    #define Ax_min p -> hitbox.x_min
+    #define Ax_max p -> hitbox.x_max
+    #define Ay_min p -> hitbox.y_min
+    #define Ay_max p -> hitbox.y_max
 
-    uint8_t Bx_min = e -> hurtbox.x_min;
-    uint8_t Bx_max = e -> hurtbox.x_max;
-    uint8_t By_min = e -> hurtbox.y_min;
-    uint8_t By_max = e -> hurtbox.y_max;
+    #define Bx_min e -> hurtbox.x_min
+    #define Bx_max e -> hurtbox.x_max
+    #define By_min e -> hurtbox.y_min
+    #define By_max e -> hurtbox.y_max
+
+    if (e -> x > 20) { e -> x --; }
 
     if (Ax_max >= Bx_min && 
         Ax_min <= Bx_max && 
         Ay_max >= By_min && 
         Ay_min <= By_max) {
-            move_sprite( p -> id , p -> x -50 , p -> y );
+            e -> x = 100;
     }
 }

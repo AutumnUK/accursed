@@ -6,8 +6,8 @@
 #include "enemy.h"
 #include "definitions.h"
 
-struct      Player  player;
-struct      SmallEnemy enemy;
+struct      Player      player;
+struct      SmallEnemy  enemy;
 
 
 uint8_t game(void) {
@@ -22,6 +22,7 @@ uint8_t game(void) {
         scoreUpdate();
         level1_bkg_update();
         playerInput(&player);
+        smallEnemyUpdate(&enemy);
         collisionCheck(&player, &enemy);
         
 

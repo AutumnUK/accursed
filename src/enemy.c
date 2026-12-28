@@ -33,3 +33,10 @@ void smallEnemyInit(struct SmallEnemy * m, uint8_t id, uint8_t x, uint8_t y, uin
 
 }
 
+void smallEnemyUpdate(struct SmallEnemy * m) {
+    m -> hurtbox.x_min = m -> x;
+    m -> hurtbox.x_max = m -> x + 8;
+    m -> hurtbox.y_min = m -> y;
+    m -> hurtbox.y_max = m -> y + 8;
+    move_sprite(m -> id, m -> x, m -> y);
+}
