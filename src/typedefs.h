@@ -12,10 +12,17 @@ typedef struct {
     uint8_t     y_max;
 } BoundingBox;
 
+typedef Entity {
+    uint8_t x;
+    uint8_t y;
+    uint8_t     id;
+    BoundingBox hurtbox;
+    BoundingBox hitbox;
+}
 
 // Gameplay types.
 typedef struct {
-        uint8_t     x;
+    uint8_t     x;
     uint8_t     y;
     uint8_t     id;
     BoundingBox hurtbox;
@@ -27,11 +34,12 @@ typedef struct {
 
 
 typedef struct {
-    uint8_t     x;
-    uint8_t     y;
-    uint8_t     id;
-    BoundingBox hurtbox;
-    BoundingBox hitbox;
+    // uint8_t     x;
+    // uint8_t     y;
+    // uint8_t     id;
+    // BoundingBox hurtbox;
+    // BoundingBox hitbox;
+    Entity      entity;
     uint8_t 	currentBullet;
     uint8_t 	reload;
     BOOLEAN     shooting;
