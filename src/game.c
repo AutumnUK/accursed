@@ -1,13 +1,13 @@
 #include <gb/gb.h>
 #include "level1_background.h"
-#include "player.h"
+#include "typedefs.h"
 #include "score.h"
-#include "units.h"
-#include "enemy.h"
 #include "definitions.h"
+#include "player.h"
+#include "enemy.h"
 
-struct      Player      player;
-struct      SmallEnemy  enemy;
+Player      player;
+SmallEnemy  enemy;
 
 
 uint8_t game(void) {

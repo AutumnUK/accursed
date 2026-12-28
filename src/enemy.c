@@ -8,14 +8,16 @@
 // ###########################
 
 #include <gb/gb.h>
-#include "units.h"
+#include "typedefs.h"
 #include "definitions.h"
-#include "enemy.h"
 
-void moveEnemy(struct SmallEnemy * m)	{ move_sprite( m-> id , m -> x , m -> y); }
-void activateEnemy(struct SmallEnemy * m)	{ m -> active = 1; }
-void deactivateEnemy(struct SmallEnemy * m)	{ m -> active = 0; }
-void smallEnemyInit(struct SmallEnemy * m, uint8_t id, uint8_t x, uint8_t y, uint8_t sprite, uint8_t hp) {
+
+void moveEnemy(SmallEnemy * m) { 
+    move_sprite( m-> id , m -> x , m -> y); 
+}
+void activateEnemy(SmallEnemy * m)	{ m -> active = 1; }
+void deactivateEnemy(SmallEnemy * m)	{ m -> active = 0; }
+void smallEnemyInit(SmallEnemy * m, uint8_t id, uint8_t x, uint8_t y, uint8_t sprite, uint8_t hp) {
     m -> active 		=	1;
     m -> x      		=	x;
     m -> y      		=	y;
@@ -33,7 +35,7 @@ void smallEnemyInit(struct SmallEnemy * m, uint8_t id, uint8_t x, uint8_t y, uin
 
 }
 
-void smallEnemyUpdate(struct SmallEnemy * m) {
+void smallEnemyUpdate(SmallEnemy * m) {
     m -> hurtbox.x_min = m -> x;
     m -> hurtbox.x_max = m -> x + 8;
     m -> hurtbox.y_min = m -> y;

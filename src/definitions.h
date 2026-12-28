@@ -28,5 +28,6 @@
 #define MAX_Y               136
 #define SPEED               100
 #define N_SPEED             70
+#define PLAYER_BULLETS      5
 
 #endif
