@@ -1,6 +1,10 @@
 #ifndef INPUT_H
 #define INPUT_H
 
+// GENERAL SYSTEM
+#define MAX_SCREEN_X        160
+#define MAX_SCREEN_Y        144
+
 // INPUT
 #define JOY_NEUT            0x00U
 #define JOY_START           0x80U
@@ -15,12 +19,6 @@
 #define JOY_UPLEFT          0x06U
 #define JOY_DOWNLEFT        0x0AU
 #define JOY_DOWNRIGHT       0x09U
-
-// GENERAL + ENEMY?
-#define SKULL_SPRITE_TILE   3
-#define MAX_SCREEN_X        160
-#define MAX_SCREEN_Y        144
-#define ENEMY_COUNT         20
 
 // PLAYER
 #define RELOAD              12

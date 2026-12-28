@@ -1,7 +1,9 @@
 #include <gb/gb.h>
+#include "player.h"
+#include "score.h"
 #include "units.h"
+#include "enemy.h"
 #include "definitions.h"
-#include "player.h" // isn't this a circular inclusion I'm so confused. I need to include this for the player struct.
 
 uint8_t     current_input;
 
@@ -79,5 +81,24 @@ void playerInput(struct Player * p) {
 
         p -> playerBullets[i].x += 5;
         move_sprite(p -> playerBullets[i].id, p -> playerBullets[i].x, p -> playerBullets[i].y);
+    }
+}
+
+void collisionCheck(struct Player * p, struct SmallEnemy * e) {
+    uint8_t Ax_min = p -> hitbox.x_min;
+    uint8_t Ax_max = p -> hitbox.x_max;
+    uint8_t Ay_min = p -> hitbox.y_min;
+    uint8_t Ay_max = p -> hitbox.y_max;
+
+    uint8_t Bx_min = e -> hurtbox.x_min;
+    uint8_t Bx_max = e -> hurtbox.x_max;
+    uint8_t By_min = e -> hurtbox.y_min;
+    uint8_t By_max = e -> hurtbox.y_max;
+
+    if (Ax_max >= Bx_min && 
+        Ax_min <= Bx_max && 
+        Ay_max >= By_min && 
+        Ay_min <= By_max) {
+            move_sprite( p -> id , p -> x -50 , p -> y );
     }
 }

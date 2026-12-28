@@ -15,14 +15,21 @@
 void moveEnemy(struct SmallEnemy * m)	{ move_sprite( m-> id , m -> x , m -> y); }
 void activateEnemy(struct SmallEnemy * m)	{ m -> active = 1; }
 void deactivateEnemy(struct SmallEnemy * m)	{ m -> active = 0; }
-void enemyInit(struct SmallEnemy * m, uint8_t id, uint8_t x, uint8_t y, uint8_t sprite, uint8_t hp) {
+void smallEnemyInit(struct SmallEnemy * m, uint8_t id, uint8_t x, uint8_t y, uint8_t sprite, uint8_t hp) {
     m -> active 		=	1;
     m -> x      		=	x;
-    m -> startx 		=	x;
     m -> y      		=	y;
-    m -> starty 		=	y;
     m -> id     		=	id;
     m -> hp             =   hp;
+
+    m -> hurtbox.x_min = m -> x;
+    m -> hurtbox.x_max = m -> x + 8;
+    m -> hurtbox.y_min = m -> y;
+    m -> hurtbox.y_max = m -> y + 8;
+
     set_sprite_tile(m -> id , sprite);
     move_sprite(m -> id, m -> x, m -> y);
+
+
 }
+

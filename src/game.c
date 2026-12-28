@@ -3,13 +3,17 @@
 #include "player.h"
 #include "score.h"
 #include "units.h"
+#include "enemy.h"
+#include "definitions.h"
 
 struct      Player  player;
+struct      SmallEnemy enemy;
+
 
 uint8_t game(void) {
     uint16_t    frame   = 0;
-    
     playerInit(&player);
+    smallEnemyInit(&enemy, 10, 140,  50, 3,1);
     
     level1_bkg_init();
 
@@ -18,5 +22,8 @@ uint8_t game(void) {
         scoreUpdate();
         level1_bkg_update();
         playerInput(&player);
+        collisionCheck(&player, &enemy);
+        
+
     }
 }
