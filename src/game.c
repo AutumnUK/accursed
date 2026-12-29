@@ -1,10 +1,11 @@
 #include <gb/gb.h>
 #include "level1_background.h"
 #include "typedefs.h"
-#include "score.h"
 #include "definitions.h"
+#include "score.h"
 #include "player.h"
 #include "enemy.h"
+#include "entity.h"
 
 Player      player;
 SmallEnemy  enemy;
@@ -21,10 +22,14 @@ uint8_t game(void) {
         vsync();
         scoreUpdate();
         level1_bkg_update();
-        playerInput(&player);
+        playerUpdate(&player);
         smallEnemyUpdate(&enemy);
-        collisionCheck(&player, &enemy);
-        
-
+        if (collisionCheck(&player.entity.hitbox, &enemy.entity.hurtbox)) { player.entity.x -= 20; }
+        for (uint8_t i = 0; i < PLAYER_BULLETS; i++) {
+            if (collisionCheck(&player.playerBullets[i].entity.hitbox, &enemy.entity.hurtbox)) {
+                playerBullets[i].entity.x = 200;
+                enemy.entity.x = 200;
+            }
+        }
     }
 }

@@ -2,9 +2,11 @@
 #define PLAYER_H
 
 #include "typedefs.h"
+#include "definitions.h"
 
 void playerInit(Player * p);
 void playerInput(Player * p);
-void collisionCheck(Player * p, SmallEnemy * e);
+void playerUpdate(Player * p);
+
 // void bulletUpdate(void);
 #endif

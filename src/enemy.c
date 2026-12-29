@@ -10,35 +10,24 @@
 #include <gb/gb.h>
 #include "typedefs.h"
 #include "definitions.h"
+#include "entity.h"
 
-
-void moveEnemy(SmallEnemy * m) { 
-    move_sprite( m-> id , m -> x , m -> y); 
-}
 void activateEnemy(SmallEnemy * m)	{ m -> active = 1; }
 void deactivateEnemy(SmallEnemy * m)	{ m -> active = 0; }
 void smallEnemyInit(SmallEnemy * m, uint8_t id, uint8_t x, uint8_t y, uint8_t sprite, uint8_t hp) {
     m -> active 		=	1;
-    m -> x      		=	x;
-    m -> y      		=	y;
-    m -> id     		=	id;
     m -> hp             =   hp;
+    m -> entity.id      =   id;
+    m -> entity.x = x;
+    m -> entity.y = y;
 
-    m -> hurtbox.x_min = m -> x;
-    m -> hurtbox.x_max = m -> x + 8;
-    m -> hurtbox.y_min = m -> y;
-    m -> hurtbox.y_max = m -> y + 8;
-
-    set_sprite_tile(m -> id , sprite);
-    move_sprite(m -> id, m -> x, m -> y);
-
+    set_sprite_tile(m -> entity.id , sprite);
+    
 
 }
 
 void smallEnemyUpdate(SmallEnemy * m) {
-    m -> hurtbox.x_min = m -> x;
-    m -> hurtbox.x_max = m -> x + 8;
-    m -> hurtbox.y_min = m -> y;
-    m -> hurtbox.y_max = m -> y + 8;
-    move_sprite(m -> id, m -> x, m -> y);
+    moveHurtbox(&m -> entity,0,8,0,8);
+    move_sprite(m -> entity.id, m -> entity.x, m -> entity.y);
 }
+
