@@ -38,6 +38,13 @@ void playerShooting(Player * p) {
     uint8_t current_input = joypad();
     if (current_input & J_A) { p -> shooting = TRUE; } else { p -> shooting = FALSE; } 
 
+    for (int i = 0; i < PLAYER_BULLETS; i++) {
+        p -> playerBullets[i].entity.hitbox.x_min = p -> playerBullets[i].entity.x + 2;
+        p -> playerBullets[i].entity.hitbox.x_max = p -> playerBullets[i].entity.x + 6;
+        p -> playerBullets[i].entity.hitbox.y_min = p -> playerBullets[i].entity.y + 2;
+        p -> playerBullets[i].entity.hitbox.y_max = p -> playerBullets[i].entity.x + 6;
+    }
+
     if (p -> reload > 0) { p -> reload --; }
     if (p -> shooting &&  p -> reload == 0) {
         for (int i = 0; i < PLAYER_BULLETS; i++) {

@@ -27,8 +27,9 @@ uint8_t game(void) {
         if (collisionCheck(&player.entity.hitbox, &enemy.entity.hurtbox)) { player.entity.x -= 20; }
         for (uint8_t i = 0; i < PLAYER_BULLETS; i++) {
             if (collisionCheck(&player.playerBullets[i].entity.hitbox, &enemy.entity.hurtbox)) {
-                playerBullets[i].entity.x = 200;
+                player.playerBullets[i].entity.x = 200;
                 enemy.entity.x = 200;
+            
             }
         }
     }
