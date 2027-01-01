@@ -4,8 +4,7 @@
 #include "entity.h"
 
 void playerBulletInit(PlayerBullet * b,uint8_t id) {
-    b -> entity.x       = 250;
-    b -> entity.y       = 0;
+    moveEntity(&b -> entity,250,0);
     b -> entity.id      = id;
     b -> tile           = 2;
     b -> ready          = TRUE;
@@ -33,6 +32,7 @@ void playerInput(Player * p, uint8_t current_input) {
     if (current_input & JOY_LEFT )  { set_sprite_tile(p -> entity.id,0);} else { set_sprite_tile(p -> entity.id,1) ; }
     if (current_input & JOY_LEFT)   { dir[0] = -1; } else if (current_input & JOY_RIGHT ) { dir[0] =  1; }
     if (current_input & JOY_UP)     { dir[1] = -1; } else if (current_input & JOY_DOWN  ) { dir[1] =  1; }
+    
     p -> entity.x += (dir[0] * SPEED) / 100;
     p -> entity.y += (dir[1] * SPEED) / 100;      
 }

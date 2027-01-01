@@ -18,6 +18,11 @@ void moveHurtbox(Entity * e, uint8_t x_min, uint8_t x_max, uint8_t y_min, uint8_
     e -> hurtbox.y_max = e -> y + y_max;
 }
 
+void moveEntity(Entity * e, uint8_t x, uint8_t y) {
+    e -> x = x;
+    e -> y = y;
+}
+
 uint8_t collisionCheck(BoundingBox * hitbox, BoundingBox * hurtbox) {
     return (hitbox -> x_max >= hurtbox -> x_min &&
             hitbox -> x_min <= hurtbox -> x_max &&
